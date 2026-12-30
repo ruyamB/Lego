@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+
+# Downloaded text and trained weights are recreated locally
+data/
+checkpoints/
