@@ -21,7 +21,7 @@ word ids
 - [x] Softmax and ReLU
 - [x] Causal multi-head attention
 - [x] Layer norm
-- [ ] Feed forward
+- [x] Feed forward
 - [ ] Transformer block
 - [ ] Full model and loss
 - [ ] Adam and training loop
