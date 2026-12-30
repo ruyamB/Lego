@@ -42,18 +42,19 @@ class Lego:
         x = self.dropout.forward(self.embedding.forward(ids), training)
         for block in self.blocks:
             x = block.forward(x, training)
-        self._final = x
+        self._final = x.reshape(-1, x.shape[-1])
         # The output layer reuses the token embedding as its weights, as in GPT:
         # a word scores high when its vector points the same way as x.
-        return x @ self.embedding.token.value.T
+        # One flat matrix product is faster than one per sentence.
+        scores = self._final @ self.embedding.token.value.T
+        return scores.reshape(*ids.shape, -1)
 
     def backward(self, grad):
         flat_grad = grad.reshape(-1, grad.shape[-1])
-        flat_final = self._final.reshape(-1, self._final.shape[-1])
         token = self.embedding.token
-        token.grad += flat_grad.T @ flat_final  # the embedding adds its own share below
+        token.grad += flat_grad.T @ self._final  # the embedding adds its own share below
 
-        grad = grad @ token.value
+        grad = (flat_grad @ token.value).reshape(*grad.shape[:-1], -1)
         for block in reversed(self.blocks):
             grad = block.backward(grad)
         self.embedding.backward(self.dropout.backward(grad))

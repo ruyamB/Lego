@@ -24,7 +24,7 @@ word ids
 - [x] Feed forward
 - [x] Transformer block
 - [x] Full model and loss
-- [ ] Adam and training loop
+- [x] Adam and training loop
 - [ ] Next-word predictor
 
 ## Setup
@@ -40,3 +40,24 @@ pip install -r requirements.txt
 ```
 python -m unittest discover -s tests
 ```
+
+## Train
+
+```
+python train.py
+```
+
+Downloads Tiny Shakespeare on the first run and saves the best weights to
+`checkpoints/lego.npz`. The default 2,000 steps take about 5 minutes on a
+6-core desktop CPU.
+
+Results on the held-out last 10% of the text:
+
+| Predictor | Loss | Top-1 | Top-5 |
+|---|---|---|---|
+| Word frequencies only | 5.673 | 8.9% | 23.1% |
+| Lego, untrained | 8.540 | 0.2% | 0.3% |
+| Lego, 2,000 steps | 4.694 | 17.2% | 36.5% |
+
+Accuracy ignores words outside the 5,000-word vocabulary. Punctuation counts as
+a word here.

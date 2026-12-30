@@ -2,8 +2,6 @@
 
 import numpy as np
 
-from lego.functional import softmax
-
 
 def cross_entropy(logits, targets):
     """Return the mean of -log p(target) and its gradient with respect to logits."""
@@ -13,10 +11,11 @@ def cross_entropy(logits, targets):
 
     # log softmax computed directly, so a tiny probability never becomes log(0).
     shifted = flat - flat.max(axis=-1, keepdims=True)
-    log_total = np.log(np.exp(shifted).sum(axis=-1))
-    loss = float((log_total - shifted[rows, targets]).mean())
+    exp = np.exp(shifted)
+    total = exp.sum(axis=-1, keepdims=True)
+    loss = float((np.log(total[:, 0]) - shifted[rows, targets]).mean())
 
     # Softmax followed by cross-entropy has a simple gradient: p - 1[target].
-    grad = softmax(flat)
+    grad = exp / total
     grad[rows, targets] -= 1
     return loss, (grad / len(targets)).reshape(logits.shape)
