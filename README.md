@@ -16,7 +16,7 @@ word ids
 
 ## Roadmap
 
-- [ ] Data and word tokenizer
+- [x] Data and word tokenizer
 - [ ] Token and position embeddings
 - [ ] Softmax and ReLU
 - [ ] Causal multi-head attention
@@ -33,4 +33,10 @@ Requires Python 3.11 or newer.
 
 ```
 pip install -r requirements.txt
+```
+
+## Tests
+
+```
+python -m unittest discover -s tests
 ```
