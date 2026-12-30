@@ -41,5 +41,8 @@ class WordTokenizer:
     def encode(self, text):
         return [self.ids.get(word, 0) for word in split_words(text)]
 
+    def unknown_words(self, text):
+        return [word for word in split_words(text) if word not in self.ids]
+
     def decode(self, ids):
         return " ".join(self.words[i] for i in ids)

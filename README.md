@@ -25,7 +25,7 @@ word ids
 - [x] Transformer block
 - [x] Full model and loss
 - [x] Adam and training loop
-- [ ] Next-word predictor
+- [x] Next-word predictor
 
 ## Setup
 
@@ -33,12 +33,6 @@ Requires Python 3.11 or newer.
 
 ```
 pip install -r requirements.txt
-```
-
-## Tests
-
-```
-python -m unittest discover -s tests
 ```
 
 ## Train
@@ -61,3 +55,26 @@ Results on the held-out last 10% of the text:
 
 Accuracy ignores words outside the 5,000-word vocabulary. Punctuation counts as
 a word here.
+
+## Predict
+
+After training:
+
+```
+> python predict.py "to be or not to"
+  be               10.1%
+  the               5.8%
+  my                2.2%
+  make              2.1%
+  me                2.1%
+```
+
+Run it without a phrase to type several in a row. The model sees the last 32
+words, and `<unk>` and punctuation are left out of the guesses. It has learned
+short-range patterns from about 1 MB of Shakespeare, not real understanding.
+
+## Tests
+
+```
+python -m unittest discover -s tests
+```
