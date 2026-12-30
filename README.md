@@ -42,8 +42,8 @@ python train.py
 ```
 
 Downloads Tiny Shakespeare on the first run and saves the best weights to
-`checkpoints/lego.npz`. The default 2,000 steps take about 5 minutes on a
-6-core desktop CPU.
+`checkpoints/lego.npz`. The default 5,000 steps take about 10 minutes on
+a 6-core desktop CPU.
 
 Results on the held-out last 10% of the text:
 
@@ -52,6 +52,7 @@ Results on the held-out last 10% of the text:
 | Word frequencies only | 5.673 | 8.9% | 23.1% |
 | Lego, untrained | 8.540 | 0.2% | 0.3% |
 | Lego, 2,000 steps | 4.694 | 17.2% | 36.5% |
+| Lego, 5,000 steps (default) | 4.695 | 17.7% | 38.4% |
 
 Accuracy ignores words outside the 5,000-word vocabulary. Punctuation counts as
 a word here.
@@ -62,11 +63,11 @@ After training:
 
 ```
 > python predict.py "to be or not to"
-  be               10.1%
-  the               5.8%
-  my                2.2%
-  make              2.1%
-  me                2.1%
+  be               12.1%
+  the               4.6%
+  do                2.7%
+  him               2.1%
+  die               2.0%
 ```
 
 Run it without a phrase to type several in a row. The model sees the last 32
