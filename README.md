@@ -23,7 +23,7 @@ word ids
 - [x] Layer norm
 - [x] Feed forward
 - [x] Transformer block
-- [ ] Full model and loss
+- [x] Full model and loss
 - [ ] Adam and training loop
 - [ ] Next-word predictor
 
