@@ -18,7 +18,7 @@ word ids
 
 - [x] Data and word tokenizer
 - [x] Token and position embeddings
-- [ ] Softmax and ReLU
+- [x] Softmax and ReLU
 - [ ] Causal multi-head attention
 - [ ] Layer norm
 - [ ] Feed forward
