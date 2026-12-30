@@ -20,7 +20,7 @@ word ids
 - [x] Token and position embeddings
 - [x] Softmax and ReLU
 - [x] Causal multi-head attention
-- [ ] Layer norm
+- [x] Layer norm
 - [ ] Feed forward
 - [ ] Transformer block
 - [ ] Full model and loss
