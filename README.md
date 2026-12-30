@@ -17,7 +17,7 @@ word ids
 ## Roadmap
 
 - [x] Data and word tokenizer
-- [ ] Token and position embeddings
+- [x] Token and position embeddings
 - [ ] Softmax and ReLU
 - [ ] Causal multi-head attention
 - [ ] Layer norm
