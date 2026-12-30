@@ -22,7 +22,7 @@ word ids
 - [x] Causal multi-head attention
 - [x] Layer norm
 - [x] Feed forward
-- [ ] Transformer block
+- [x] Transformer block
 - [ ] Full model and loss
 - [ ] Adam and training loop
 - [ ] Next-word predictor
